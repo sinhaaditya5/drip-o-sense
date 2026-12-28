@@ -5,7 +5,7 @@ import params from '../../../design/params.json';
 
 const Hero3D = lazy(() => import('./Hero3D.tsx'));
 
-const REPO = 'https://github.com/SabaSaiid/drip-o-sense-';
+const REPO = 'https://github.com/sinhaaditya5/drip-o-sense';
 const FULL_ML = 500;
 const RATE_ML_H = 100;
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
