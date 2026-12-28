@@ -1,0 +1,10 @@
+{
+  // Static website on Cloudflare Workers. Run `make site` first; it writes the assets directory.
+  "name": "drip-o-sense",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site/dripsense_server/web/app",
+    "not_found_handling": "single-page-application"
+  }
+}
