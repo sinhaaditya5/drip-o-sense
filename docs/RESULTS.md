@@ -31,6 +31,8 @@ Most times one bag raised it: 2.
 | 100 | 0 | 130 | 133 |
 | 250 | 0 | 120 | 121 |
 
+![Time to flag a blocked line](assets/charts/fig_blocked_line.png)
+
 | Temperature change C per hour | Rate error % at 20 mL/h |
 |---|---|
 | 0 | 2.2 |
@@ -56,21 +58,31 @@ Buzzer draws 44.7 mA. Switch-off peak is 5.8 V with the flyback diode and
 | original: AMS1117 fed 4.6 V | 3.3 | yes |
 | LDO from full cell 4.2 V | 3.3 | yes |
 | LDO from nominal cell 3.7 V | 3.3 | yes |
-| LDO from low cell 3.45 V | 3.15 | yes |
-| LDO from empty cell 3.2 V | 2.9 | **no** |
+| LDO from low cell 3.45 V | 3.075 | yes |
+| LDO from empty cell 3.2 V | 2.825 | **no** |
+
+![3.3 V rail](assets/charts/fig_rail.png)
 
 ## Structure (CalculiX), 5 kg proof load
 | Part | Material | Stress MPa, 99th percentile | Peak MPa | Deflection mm | Safety factor |
 |---|---|---|---|---|---|
 | bag_hook | stainless 304 | 12.9 | 17.9 | 0.01 | 16.7 |
-| load_cell | Al 6061 | 22.8 | 30.9 | 0.087 | 12.1 |
-| spine | stainless 304 | 46.7 | 104.1 | 0.501 | 4.6 |
+| load_cell | Al 6061 | 20.6 | 28.3 | 0.073 | 13.4 |
+| spine | stainless 304 | 48.8 | 84.6 | 0.533 | 4.4 |
+
+![Safety factors](assets/charts/fig_structure.png)
+
+Fasteners, welds and threads are drawn but not analysed.
 
 ## What the work changed
 | Finding | Change |
 |---|---|
 | The printed case was carrying the bag's weight | Added a metal spine from pole hook to load cell |
 | A 4 mm spine flexed 1.8 mm at proof load | Thickened to 6.5 mm |
+| The load cell overlapped the spine by about 4 mm; only 7 pairs of parts were being checked | Moved the cell; every pair of parts is now checked, and `make cad` fails on a clash |
+| Bolt holes through the 4 mm spine shelf cut its safety factor from 4.6 to 2.5 | Shelf thickened to 5.5 mm |
+| The battery was drawn far too small for the 3000 mAh in `design/params.json` | Redrawn as an 18650 cell; the main board was narrowed to make room |
+| The buzzer passed through the lid, and the button and charging socket were missing | Buzzer moved behind a grille; button and USB-C socket added |
 | QEMU crashed: `start()` overflowed the task stack | Reset state in place; task stack raised to 8 KB |
 | A short press could zero the scale with a bag hanging | Zeroing now needs the button held at power-on |
 | Noise at the threshold re-raised the empty alarm about 13 times a bag and undid acknowledgements | Added 5 mL hysteresis |
