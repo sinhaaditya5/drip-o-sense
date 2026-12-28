@@ -4,7 +4,7 @@
 
 <br>
 
-[![CI](https://github.com/SabaSaiid/drip-o-sense-/actions/workflows/ci.yml/badge.svg)](https://github.com/SabaSaiid/drip-o-sense-/actions/workflows/ci.yml)
+[![CI](https://github.com/sinhaaditya5/drip-o-sense/actions/workflows/ci.yml/badge.svg)](https://github.com/sinhaaditya5/drip-o-sense/actions/workflows/ci.yml)
 ![Status](https://img.shields.io/badge/status-unvalidated%20prototype-b3261e)
 ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-5.5-e7352c)
 ![Node](https://img.shields.io/badge/node-24-339933)
@@ -124,8 +124,8 @@ flowchart LR
 ## Quickstart
 
 ```bash
-git clone https://github.com/SabaSaiid/drip-o-sense-.git
-cd drip-o-sense-
+git clone https://github.com/sinhaaditya5/drip-o-sense.git
+cd drip-o-sense
 make install    # Python and Node dependencies (needs uv and Node 24)
 make test       # firmware core, hub, dashboard
 make demo       # then open http://localhost:4173/?demo
@@ -141,6 +141,17 @@ make demo       # then open http://localhost:4173/?demo
 To run the ward for real: start Mosquitto, then in `hub/` run
 `DS_PASSWORD=<your password> npm run add-user -- <name> admin` and `npm start`. Build the dashboard first; the hub
 serves it at `http://127.0.0.1:8080`. Beds and devices are added through `/api/admin`; there is no screen for it yet.
+
+### Website
+
+Live at [drip-o-sense.kraditya9241.workers.dev](https://drip-o-sense.kraditya9241.workers.dev), with simulated data only.
+It is a static build on Cloudflare Workers, set up in [`wrangler.jsonc`](wrangler.jsonc). Pushing does not update it. To deploy:
+
+```bash
+npm ci --prefix dashboard
+make site
+npx wrangler deploy    # needs `npx wrangler login` once
+```
 
 ## Hardware
 
