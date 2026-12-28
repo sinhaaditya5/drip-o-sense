@@ -38,12 +38,12 @@ def slide(title, lines, image=None, note=""):
     text(s, 0.7, 6.8, 12, 0.5, ["Unvalidated prototype. Not a medical device." + (" " + note if note else "")], 12, SOFT)
 
 
-slide("Drip-Sense", ["A clip-on monitor that tells the ward when an IV bag is about to run out."], "renders/in_use.png",
+slide("Drip-Sense", ["A clip-on monitor that tells the ward when an IV bag is about to run out."], "renders/in_use.jpg",
       "Render, not a photo.")
 slide("Problem", ["Gravity drips are checked by eye.", "A bag can run dry or stop without anyone noticing.",
                   "How often this happens, and what hospitals would pay, is not yet measured. That is our first task."])
 slide("Solution", ["The bag hangs from a load cell.", "The device shows volume, rate and time left, and alarms by itself.",
-                   "A ward screen lists beds by urgency and works without internet."], "renders/exploded.png")
+                   "A ward screen lists beds by urgency and works without internet."], "renders/exploded_annotated.jpg")
 slide("Ward screen", ["Working software with a 3D ward view.", "Shown here with made-up beds."], "app/ward.jpg")
 slide("Evidence so far (simulation only)", [
     f"Firmware alarm code, {ward['beds']} simulated beds, {ward['hours']} hours.",

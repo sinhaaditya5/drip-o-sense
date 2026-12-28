@@ -28,6 +28,7 @@ test: params ## Firmware core, hub and dashboard tests
 
 cad: ## STEP, STL and drawing (build123d)
 	$(PY) hardware/cad/model.py
+	$(PY) hardware/cad/sheet.py
 
 sims: cad ## Accuracy, ward, end-to-end, circuit (ngspice) and structure (CalculiX)
 	$(PY) sim/accuracy.py
@@ -37,9 +38,10 @@ sims: cad ## Accuracy, ward, end-to-end, circuit (ngspice) and structure (Calcul
 	$(PY) sim/fem/run.py
 
 renders: cad ## Blender stills, animation frames and GIF
-	"$(BLENDER)" -b --factory-startup -P blender/scene.py -- all
+	"$(BLENDER)" -b --factory-startup -P blender/product.py -- all
+	$(PY) tools/annotate.py
 	"$(BLENDER)" -b --factory-startup -P blender/web.py
-	ffmpeg -v error -y -framerate 18 -i build/frames/%04d.png -vf "fps=12,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse" docs/assets/turntable.gif
+	ffmpeg -v error -y -framerate 12 -i build/frames/%04d.png -vf "scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" docs/assets/turntable.gif
 
 dashboard: ## Build the 3D web app
 	npm run build --prefix dashboard
@@ -53,7 +55,8 @@ qemu: params ## Boot the firmware in Espressif QEMU
 wokwi: params ## One flash image for the Wokwi simulator (see wokwi/README.md)
 	. $(IDF_PATH)/export.sh && idf.py -C firmware -B build/fw-wokwi -D SDKCONFIG=$(CURDIR)/build/fw-wokwi/sdkconfig -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.wokwi" build && cd build/fw-wokwi && esptool.py --chip esp32 merge_bin -o drip_sense_wokwi.bin @flash_args && cp drip_sense_wokwi.bin $(CURDIR)/wokwi/
 
-report: sims ## Write docs/RESULTS.md from results/*.json
+report: sims ## Charts and docs/RESULTS.md from results/*.json
+	$(PY) tools/charts.py
 	$(PY) tools/report.py
 
 deck: report sims renders ## Investor deck (.pptx)
