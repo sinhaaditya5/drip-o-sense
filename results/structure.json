@@ -13,21 +13,21 @@
   "load_cell": {
     "material": "Al 6061",
     "load_N": 49.1,
-    "elements": 2920,
-    "von_mises_p99_MPa": 22.8,
-    "von_mises_max_MPa": 30.9,
-    "deflection_mm": 0.087,
+    "elements": 3415,
+    "von_mises_p99_MPa": 20.6,
+    "von_mises_max_MPa": 28.3,
+    "deflection_mm": 0.073,
     "yield_MPa": 276,
-    "safety_factor_p99": 12.1
+    "safety_factor_p99": 13.4
   },
   "spine": {
     "material": "stainless 304",
     "load_N": 49.1,
-    "elements": 4270,
-    "von_mises_p99_MPa": 46.7,
-    "von_mises_max_MPa": 104.1,
-    "deflection_mm": 0.501,
+    "elements": 4537,
+    "von_mises_p99_MPa": 48.8,
+    "von_mises_max_MPa": 84.6,
+    "deflection_mm": 0.533,
     "yield_MPa": 215,
-    "safety_factor_p99": 4.6
+    "safety_factor_p99": 4.4
   }
 }
