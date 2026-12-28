@@ -1,0 +1,22 @@
+name: Bench measurement
+description: Share a real measurement that could replace one of our assumptions.
+labels: [measurement]
+body:
+  - type: input
+    id: quantity
+    attributes:
+      label: What was measured?
+      placeholder: "Load cell noise, creep, temperature drift, current draw"
+    validations: { required: true }
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Part numbers, load, temperature, sample rate and duration. Water only, never a patient.
+    validations: { required: true }
+  - type: textarea
+    id: data
+    attributes:
+      label: Result
+      description: Numbers with units. Attach raw data if you can.
+    validations: { required: true }

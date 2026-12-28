@@ -23,14 +23,14 @@ def _font(size):
 
 
 def card(image, caption):
-    canvas = Image.new("RGB", (W, H), "#f4f6f7")
+    canvas = Image.new("RGB", (W, H), "#080c13")
     pic = Image.open(image).convert("RGB")
     pic.thumbnail((W - 80, H - 140))
     canvas.paste(pic, ((W - pic.width) // 2, 20 + (H - 140 - pic.height) // 2))
     draw = ImageDraw.Draw(canvas)
     font, small = _font(34), _font(18)
-    draw.text((W / 2, H - 80), caption, font=font, fill="#16212b", anchor="mm")
-    draw.text((W / 2, H - 30), "Concept and simulation. Not a medical device.", font=small, fill="#52616d", anchor="mm")
+    draw.text((W / 2, H - 80), caption, font=font, fill="#ffffff", anchor="mm")
+    draw.text((W / 2, H - 30), "Concept and simulation. Not a medical device.", font=small, fill="#a9bdd4", anchor="mm")
     return canvas
 
 
@@ -49,7 +49,7 @@ def main():
         for _ in range(int(seconds * FPS)):
             emit(frame)
 
-    hold("renders/in_use.png", "Drip-Sense: know before the IV bag runs out")
+    hold("renders/in_use.jpg", "Drip-Sense: know before the IV bag runs out")
     turntable = sorted(FRAMES.glob("*.png"))
     if not turntable:
         raise FileNotFoundError(f"No turntable frames found in {FRAMES}; run `make renders` first")
@@ -57,7 +57,7 @@ def main():
         emit(card(f, "A load cell weighs the bag; the device alarms by itself"))
     hold("app/ward.jpg", "The ward screen lists beds by urgency (made-up beds)", 6)
     hold("charts/fig_run.png", "Tested in simulation with the real alarm code", 6)
-    hold("renders/exploded.png", "Next: build it, measure it, talk to nurses")
+    hold("renders/exploded_annotated.jpg", "Next: build it, measure it, talk to nurses")
     out = ROOT / "deliverables/drip_sense_demo.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(WORK / "%05d.png"), "-c:v",
                     "libx264", "-pix_fmt", "yuv420p", "-crf", "24", str(out)], check=True)

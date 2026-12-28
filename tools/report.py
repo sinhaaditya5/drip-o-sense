@@ -41,6 +41,8 @@ Most times one bag raised it: {e["max_raises_per_bag"]}.
 {table(["Line blocked at mL/h", "Missed (of 10)", "Median delay s", "Worst delay s"],
        [(b["rate_ml_h"], b["missed"], fmt_num(b["delay_s_median"]), fmt_num(b["delay_s_max"])) for b in acc["blocked_line"]])}
 
+![Time to flag a blocked line](assets/charts/fig_blocked_line.png)
+
 {table(["Temperature change C per hour", "Rate error % at 20 mL/h"],
        [(d["temp_c_per_h"], d["rate_err_pct_p95_at_20"]) for d in acc["drift_scan"]])}
 
@@ -60,16 +62,26 @@ Buzzer draws {cir["buzzer"]["on_current_mA"]} mA. Switch-off peak is {cir["buzze
 {table(["3.3 V supply case", "Lowest rail V in a 500 mA burst", "Above 3.0 V"],
        [(k, v, "yes" if cir["rail_ok"][k] else "**no**") for k, v in cir["rail_min_V"].items()])}
 
+![3.3 V rail](assets/charts/fig_rail.png)
+
 ## Structure (CalculiX), 5 kg proof load
 {table(["Part", "Material", "Stress MPa, 99th percentile", "Peak MPa", "Deflection mm", "Safety factor"],
        [(n, fem[n]["material"], fem[n]["von_mises_p99_MPa"], fem[n]["von_mises_max_MPa"], fem[n]["deflection_mm"],
          fem[n]["safety_factor_p99"]) for n in ("bag_hook", "load_cell", "spine")])}
+
+![Safety factors](assets/charts/fig_structure.png)
+
+Fasteners, welds and threads are drawn but not analysed.
 
 ## What the work changed
 | Finding | Change |
 |---|---|
 | The printed case was carrying the bag's weight | Added a metal spine from pole hook to load cell |
 | A 4 mm spine flexed 1.8 mm at proof load | Thickened to 6.5 mm |
+| The load cell overlapped the spine by about 4 mm; only 7 pairs of parts were being checked | Moved the cell; every pair of parts is now checked, and `make cad` fails on a clash |
+| Bolt holes through the 4 mm spine shelf cut its safety factor from 4.6 to 2.5 | Shelf thickened to 5.5 mm |
+| The battery was drawn far too small for the 3000 mAh in `design/params.json` | Redrawn as an 18650 cell; the main board was narrowed to make room |
+| The buzzer passed through the lid, and the button and charging socket were missing | Buzzer moved behind a grille; button and USB-C socket added |
 | QEMU crashed: `start()` overflowed the task stack | Reset state in place; task stack raised to 8 KB |
 | A short press could zero the scale with a bag hanging | Zeroing now needs the button held at power-on |
 | Noise at the threshold re-raised the empty alarm about 13 times a bag and undid acknowledgements | Added 5 mL hysteresis |

@@ -1,14 +1,11 @@
 """Run the firmware logic against the plant model and score it against the targets in docs/MVP_SCOPE.md."""
 import json
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
 from core import BITS, Monitor, ROOT
 from plant import HZ, trace
+from plotstyle import AQUA, BLUE, INK, ORANGE, RED, SOFT, plt, title
 
 CHARTS = ROOT / "docs/assets/charts"
 
@@ -116,18 +113,25 @@ def drift_scan():
 def chart():
     rows = run(trace(int(3600 * 2.2), ml0=240, ml_h=120, seed=3, knocks_per_h=2, block_at=None), 120)
     h = rows[:, 0] / 60
-    fig, ax = plt.subplots(3, 1, figsize=(10, 7), sharex=True)
-    ax[0].plot(h, rows[:, 1], label="true"), ax[0].plot(h, rows[:, 3], label="device", lw=0.8)
-    ax[0].set_ylabel("volume (mL)"), ax[0].legend()
+    fig, ax = plt.subplots(3, 1, figsize=(10, 7), sharex=True, height_ratios=(3, 2, 1.3))
+    ax[0].plot(h, rows[:, 1], color="#9fc6f3", lw=6, label="true volume"), ax[0].plot(h, rows[:, 3], color=BLUE, lw=1.4, label="device reading")
+    ax[0].set_ylabel("volume (mL)"), ax[0].legend(loc="lower left"), ax[0].set_ylim(0, 260)
     valid = np.where(rows[:, 5] > 0, rows[:, 4], np.nan)
-    ax[1].plot(h, rows[:, 2], label="true"), ax[1].plot(h, valid, label="device", lw=0.8)
-    ax[1].set_ylabel("rate (mL/h)"), ax[1].set_ylim(0, 200)
-    for name in ("nearly_empty", "critical_empty", "disturbed"):
-        ax[2].plot(h, (rows[:, 6].astype(int) & BITS[name]) > 0, label=name, lw=1)
-    ax[2].set_ylabel("flag"), ax[2].set_xlabel("minutes"), ax[2].legend(loc="upper left")
-    fig.suptitle("SIMULATED: one bag from 240 mL at 120 mL/h, with knocks")
-    fig.tight_layout()
-    fig.savefig(CHARTS / "fig_run.png", dpi=130)
+    ax[1].plot(h, rows[:, 2], color="#9fc6f3", lw=6, label="true rate"), ax[1].plot(h, valid, color=BLUE, lw=1.4, label="device reading")
+    ax[1].set_ylabel("rate (mL/h)"), ax[1].set_ylim(0, 160), ax[1].legend(loc="lower left")
+    flags = (("disturbed", "Knock ignored", AQUA), ("nearly_empty", "Nearly empty", ORANGE), ("critical_empty", "Critical", RED))
+    for i, (name, label, colour) in enumerate(flags):
+        on = (rows[:, 6].astype(int) & BITS[name]) > 0
+        ax[2].fill_between(h, i - 0.32, i + 0.32, where=on, color=colour, lw=1.5, edgecolor=colour)
+        if name != "disturbed":
+            start = h[np.argmax(on)]
+            for a in ax[:2]:
+                a.axvline(start, color=colour, lw=1, ls=(0, (4, 3)))
+            ax[0].annotate(f"{rows[np.argmax(on), 1]:.0f} mL left", (start, 200), xytext=(-6, 0), textcoords="offset points", ha="right", size=10, color=INK)
+    ax[2].set_yticks(range(3), [f[1] for f in flags]), ax[2].set_ylim(2.6, -0.6), ax[2].grid(axis="y", visible=False)
+    ax[2].tick_params(axis="y", labelcolor=INK), ax[2].set_xlabel("minutes")
+    title(fig, "One bag from 240 mL to empty", "120 mL/h with random knocks, using the firmware's own alarm code.")
+    fig.savefig(CHARTS / "fig_run.png")
     plt.close(fig)
 
 
@@ -139,10 +143,15 @@ if __name__ == "__main__":
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot([a["rate_ml_h"] for a in res["accuracy"]], [a["rate_err_pct_p95"] for a in res["accuracy"]], "o-")
-    ax.axhline(10, color="r", ls="--", label="target (50 mL/h and above)")
-    ax.set_xlabel("flow rate (mL/h)"), ax.set_ylabel("rate error, 95th percentile (%)"), ax.legend()
-    ax.set_title("SIMULATED rate error after 10 minutes")
-    fig.tight_layout(), fig.savefig(CHARTS / "fig_rate_error.png", dpi=130)
+    x, y = [a["rate_ml_h"] for a in res["accuracy"]], [a["rate_err_pct_p95"] for a in res["accuracy"]]
+    ax.plot(x, y, "o-", color=BLUE, ms=8, mec="white", mew=1.5)
+    for u, v in zip(x, y):
+        ax.annotate(f"{v} %", (u, v), xytext=(7, 7), textcoords="offset points", weight="bold", size=10)
+    ax.hlines(10, 50, 260, color=RED, lw=1.5)
+    ax.annotate("target limit, 50 mL/h and above", (260, 10), xytext=(0, 6), textcoords="offset points", ha="right", color=SOFT, size=10)
+    ax.set_xlabel("flow rate (mL/h)"), ax.set_ylabel("rate error (%)"), ax.set_ylim(0, 11.8), ax.set_xlim(0, 265)
+    title(fig, "Flow rate is measured best on faster drips", "95th percentile error after 10 minutes, worst of 5 runs.")
+    fig.savefig(CHARTS / "fig_rate_error.png")
+    plt.close(fig)
     chart()
     print(json.dumps(res))

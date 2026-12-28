@@ -10,8 +10,8 @@
     "original: AMS1117 fed 4.6 V": 3.3,
     "LDO from full cell 4.2 V": 3.3,
     "LDO from nominal cell 3.7 V": 3.3,
-    "LDO from low cell 3.45 V": 3.15,
-    "LDO from empty cell 3.2 V": 2.9
+    "LDO from low cell 3.45 V": 3.075,
+    "LDO from empty cell 3.2 V": 2.825
   },
   "rail_ok": {
     "original: AMS1117 fed 4.6 V": true,

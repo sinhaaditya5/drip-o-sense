@@ -1,0 +1,17 @@
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.gif   binary
+*.mp4   binary
+*.glb   binary
+*.blend binary
+*.pptx  binary
+*.pdf   binary
+
+# Generated CAD: keep it out of language stats and collapsed in diffs.
+hardware/cad/*.step      linguist-generated=true -diff
+hardware/cad/*.stl       linguist-generated=true -diff
+hardware/cad/print/*.stl linguist-generated=true -diff
+hardware/cad/*.dxf       linguist-generated=true -diff
+hardware/cad/*.svg       linguist-generated=true -diff
+results/**               linguist-generated=true

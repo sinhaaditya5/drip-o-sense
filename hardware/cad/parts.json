@@ -6,7 +6,7 @@
       140.0,
       33.6
     ],
-    "volume_mm3": 67785
+    "volume_mm3": 69352.7
   },
   {
     "name": "lid",
@@ -15,7 +15,7 @@
       140.0,
       2.4
     ],
-    "volume_mm3": 31153
+    "volume_mm3": 31002.6
   },
   {
     "name": "spine",
@@ -24,7 +24,7 @@
       110.9,
       21.0
     ],
-    "volume_mm3": 18517
+    "volume_mm3": 18799.4
   },
   {
     "name": "pole_hook",
@@ -33,7 +33,7 @@
       40.4,
       10.0
     ],
-    "volume_mm3": 5591
+    "volume_mm3": 5852.4
   },
   {
     "name": "bag_hook",
@@ -42,7 +42,7 @@
       29.5,
       7.0
     ],
-    "volume_mm3": 1954
+    "volume_mm3": 1953.9
   },
   {
     "name": "bag_link",
@@ -51,7 +51,7 @@
       32.6,
       12.0
     ],
-    "volume_mm3": 5238
+    "volume_mm3": 5070.4
   },
   {
     "name": "load_cell",
@@ -60,52 +60,52 @@
       12.7,
       12.7
     ],
-    "volume_mm3": 10815
+    "volume_mm3": 10225.7
   },
   {
     "name": "pcb",
     "size_mm": [
-      74.0,
+      63.0,
       66.0,
       1.6
     ],
-    "volume_mm3": 7814
+    "volume_mm3": 6613.3
   },
   {
     "name": "esp32",
     "size_mm": [
-      26.0,
-      26.0,
-      3.5
+      15.8,
+      17.6,
+      2.4
     ],
-    "volume_mm3": 2366
+    "volume_mm3": 666.7
   },
   {
     "name": "hx711",
     "size_mm": [
-      20.0,
       16.0,
-      3.0
+      12.0,
+      1.8
     ],
-    "volume_mm3": 960
+    "volume_mm3": 345.6
   },
   {
     "name": "battery",
     "size_mm": [
-      20.0,
-      30.0,
-      12.0
+      18.2,
+      65.0,
+      18.2
     ],
-    "volume_mm3": 7200
+    "volume_mm3": 16894.7
   },
   {
     "name": "oled",
     "size_mm": [
       34.0,
       30.0,
-      6.6
+      4.6
     ],
-    "volume_mm3": 6732
+    "volume_mm3": 3285.0
   },
   {
     "name": "screen",
@@ -114,33 +114,600 @@
       18.0,
       0.6
     ],
-    "volume_mm3": 302
+    "volume_mm3": 302.4
   },
   {
     "name": "buzzer",
     "size_mm": [
       12.0,
       12.0,
-      4.0
+      9.4
     ],
-    "volume_mm3": 452
+    "volume_mm3": 1058.6
   },
   {
     "name": "led_ok",
     "size_mm": [
-      6.0,
-      6.0,
-      3.0
+      5.9,
+      5.9,
+      6.0
     ],
-    "volume_mm3": 85
+    "volume_mm3": 135.8
   },
   {
     "name": "led_alarm",
     "size_mm": [
-      6.0,
-      6.0,
-      3.0
+      5.9,
+      5.9,
+      6.0
     ],
-    "volume_mm3": 85
+    "volume_mm3": 135.8
+  },
+  {
+    "name": "lens",
+    "size_mm": [
+      35.8,
+      24.8,
+      1.0
+    ],
+    "volume_mm3": 927.0
+  },
+  {
+    "name": "button",
+    "size_mm": [
+      10.2,
+      10.2,
+      4.0
+    ],
+    "volume_mm3": 322.6
+  },
+  {
+    "name": "lid_screw_1",
+    "size_mm": [
+      5.4,
+      5.4,
+      9.3
+    ],
+    "volume_mm3": 61.2
+  },
+  {
+    "name": "lid_screw_2",
+    "size_mm": [
+      5.4,
+      5.4,
+      9.3
+    ],
+    "volume_mm3": 61.2
+  },
+  {
+    "name": "lid_screw_3",
+    "size_mm": [
+      5.4,
+      5.4,
+      9.3
+    ],
+    "volume_mm3": 61.2
+  },
+  {
+    "name": "lid_screw_4",
+    "size_mm": [
+      5.4,
+      5.4,
+      9.3
+    ],
+    "volume_mm3": 61.2
+  },
+  {
+    "name": "hook_collar",
+    "size_mm": [
+      17.0,
+      1.4,
+      17.0
+    ],
+    "volume_mm3": 205.6
+  },
+  {
+    "name": "hook_nut",
+    "size_mm": [
+      16.0,
+      5.0,
+      13.9
+    ],
+    "volume_mm3": 438.7
+  },
+  {
+    "name": "hook_thread",
+    "size_mm": [
+      10.0,
+      12.4,
+      10.0
+    ],
+    "volume_mm3": 973.9
+  },
+  {
+    "name": "cell_bolt_1",
+    "size_mm": [
+      6.4,
+      18.2,
+      6.4
+    ],
+    "volume_mm3": 276.0
+  },
+  {
+    "name": "cell_bolt_2",
+    "size_mm": [
+      6.4,
+      18.2,
+      6.4
+    ],
+    "volume_mm3": 276.0
+  },
+  {
+    "name": "link_bolt",
+    "size_mm": [
+      8.4,
+      25.6,
+      8.4
+    ],
+    "volume_mm3": 474.7
+  },
+  {
+    "name": "gauge_top",
+    "size_mm": [
+      26.0,
+      1.2,
+      10.0
+    ],
+    "volume_mm3": 307.9
+  },
+  {
+    "name": "gauge_bottom",
+    "size_mm": [
+      26.0,
+      1.2,
+      10.0
+    ],
+    "volume_mm3": 307.9
+  },
+  {
+    "name": "pcb_screw_1",
+    "size_mm": [
+      4.4,
+      4.4,
+      6.4
+    ],
+    "volume_mm3": 32.0
+  },
+  {
+    "name": "pcb_screw_2",
+    "size_mm": [
+      4.4,
+      4.4,
+      6.4
+    ],
+    "volume_mm3": 32.0
+  },
+  {
+    "name": "pcb_screw_3",
+    "size_mm": [
+      4.4,
+      4.4,
+      6.4
+    ],
+    "volume_mm3": 32.0
+  },
+  {
+    "name": "pcb_screw_4",
+    "size_mm": [
+      4.4,
+      4.4,
+      6.4
+    ],
+    "volume_mm3": 32.0
+  },
+  {
+    "name": "module_board",
+    "size_mm": [
+      18.0,
+      25.5,
+      0.8
+    ],
+    "volume_mm3": 367.2
+  },
+  {
+    "name": "antenna",
+    "size_mm": [
+      15.0,
+      4.6,
+      0.0
+    ],
+    "volume_mm3": 1.2
+  },
+  {
+    "name": "module_pads",
+    "size_mm": [
+      19.4,
+      17.3,
+      0.5
+    ],
+    "volume_mm3": 7.8
+  },
+  {
+    "name": "adc_chip",
+    "size_mm": [
+      10.0,
+      5.0,
+      1.6
+    ],
+    "volume_mm3": 80.0
+  },
+  {
+    "name": "adc_pins",
+    "size_mm": [
+      9.4,
+      7.0,
+      0.2
+    ],
+    "volume_mm3": 7.0
+  },
+  {
+    "name": "regulator",
+    "size_mm": [
+      6.5,
+      3.5,
+      1.7
+    ],
+    "volume_mm3": 38.7
+  },
+  {
+    "name": "regulator_pins",
+    "size_mm": [
+      5.1,
+      6.2,
+      0.2
+    ],
+    "volume_mm3": 2.3
+  },
+  {
+    "name": "transistor",
+    "size_mm": [
+      3.0,
+      1.6,
+      1.1
+    ],
+    "volume_mm3": 5.3
+  },
+  {
+    "name": "diode",
+    "size_mm": [
+      4.2,
+      2.6,
+      2.2
+    ],
+    "volume_mm3": 24.0
+  },
+  {
+    "name": "inductor",
+    "size_mm": [
+      8.0,
+      8.0,
+      3.2
+    ],
+    "volume_mm3": 197.8
+  },
+  {
+    "name": "capacitor_1",
+    "size_mm": [
+      4.0,
+      4.0,
+      4.8
+    ],
+    "volume_mm3": 60.3
+  },
+  {
+    "name": "capacitor_2",
+    "size_mm": [
+      4.0,
+      4.0,
+      4.8
+    ],
+    "volume_mm3": 60.3
+  },
+  {
+    "name": "capacitor_3",
+    "size_mm": [
+      4.0,
+      4.0,
+      4.8
+    ],
+    "volume_mm3": 60.3
+  },
+  {
+    "name": "smd_01",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_02",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_03",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_04",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_05",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_06",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_07",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_08",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_09",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_10",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_11",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_12",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_13",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_14",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_15",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_16",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_17",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_18",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_19",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "smd_20",
+    "size_mm": [
+      2.0,
+      1.2,
+      0.7
+    ],
+    "volume_mm3": 1.6
+  },
+  {
+    "name": "cell_plug",
+    "size_mm": [
+      10.4,
+      5.5,
+      5.5
+    ],
+    "volume_mm3": 167.0
+  },
+  {
+    "name": "oled_plug",
+    "size_mm": [
+      10.4,
+      5.5,
+      5.5
+    ],
+    "volume_mm3": 167.0
+  },
+  {
+    "name": "power_plug",
+    "size_mm": [
+      6.4,
+      5.5,
+      5.5
+    ],
+    "volume_mm3": 113.1
+  },
+  {
+    "name": "buzzer_plug",
+    "size_mm": [
+      6.4,
+      5.5,
+      5.5
+    ],
+    "volume_mm3": 113.1
+  },
+  {
+    "name": "charger",
+    "size_mm": [
+      18.0,
+      17.0,
+      1.6
+    ],
+    "volume_mm3": 489.6
+  },
+  {
+    "name": "usb_c",
+    "size_mm": [
+      9.0,
+      7.4,
+      3.2
+    ],
+    "volume_mm3": 94.5
+  },
+  {
+    "name": "usb_tongue",
+    "size_mm": [
+      6.2,
+      5.5,
+      0.6
+    ],
+    "volume_mm3": 20.5
+  },
+  {
+    "name": "charge_chip",
+    "size_mm": [
+      5.0,
+      4.0,
+      1.5
+    ],
+    "volume_mm3": 30.0
+  },
+  {
+    "name": "cell_cap",
+    "size_mm": [
+      6.8,
+      1.0,
+      6.8
+    ],
+    "volume_mm3": 36.3
+  },
+  {
+    "name": "cell_ring",
+    "size_mm": [
+      16.0,
+      0.3,
+      16.0
+    ],
+    "volume_mm3": 45.2
+  },
+  {
+    "name": "cell_tab_top",
+    "size_mm": [
+      5.0,
+      0.2,
+      10.6
+    ],
+    "volume_mm3": 10.6
+  },
+  {
+    "name": "cell_tab_bottom",
+    "size_mm": [
+      5.0,
+      0.2,
+      10.6
+    ],
+    "volume_mm3": 10.6
   }
 ]

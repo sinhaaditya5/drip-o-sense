@@ -21,23 +21,21 @@ FORCE = PARAMS["loads"]["proof_kg"] * 9.81
 
 def mesh(part, size):
     gmsh.initialize()
-    try:
-        gmsh.option.setNumber("General.Terminal", 0)
-        gmsh.model.occ.importShapes(str(PARTS / f"{part}.step"))
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.occ.importShapes(str(PARTS / f"{part}.step"))
+    gmsh.model.occ.synchronize()
+    vols = gmsh.model.getEntities(3)
+    if len(vols) > 1:
+        gmsh.model.occ.fragment(vols, [])
         gmsh.model.occ.synchronize()
-        vols = gmsh.model.getEntities(3)
-        if len(vols) > 1:
-            gmsh.model.occ.fragment(vols, [])
-            gmsh.model.occ.synchronize()
-        gmsh.option.setNumber("Mesh.MeshSizeMax", size)
-        gmsh.option.setNumber("Mesh.ElementOrder", 2)
-        gmsh.model.mesh.generate(3)
-        tags, xyz, _ = gmsh.model.mesh.getNodes()
-        nodes = dict(zip(tags.astype(int), xyz.reshape(-1, 3)))
-        types, _, conn = gmsh.model.mesh.getElements(3)
-        tets = conn[list(types).index(11)].astype(int).reshape(-1, 10)
-    finally:
-        gmsh.finalize()
+    gmsh.option.setNumber("Mesh.MeshSizeMax", size)
+    gmsh.option.setNumber("Mesh.ElementOrder", 2)
+    gmsh.model.mesh.generate(3)
+    tags, xyz, _ = gmsh.model.mesh.getNodes()
+    nodes = dict(zip(tags.astype(int), xyz.reshape(-1, 3)))
+    types, _, conn = gmsh.model.mesh.getElements(3)
+    tets = conn[list(types).index(11)].astype(int).reshape(-1, 10)
+    gmsh.finalize()
     used = set(tets.ravel())
     return {k: v for k, v in nodes.items() if k in used}, tets
 
@@ -61,10 +59,7 @@ def solve(name, part, mat, fixed, loads, size):
     lines += ["*NODE PRINT, NSET=ALL", "U", "*EL PRINT, ELSET=E", "S", "*END STEP"]
     WORK.mkdir(parents=True, exist_ok=True)
     (WORK / f"{name}.inp").write_text("\n".join(lines) + "\n")
-    ccx = shutil.which("ccx")
-    if not ccx:
-        raise RuntimeError("CalculiX (ccx) not found in PATH")
-    subprocess.run([ccx, name], cwd=WORK, check=True, capture_output=True)
+    subprocess.run([shutil.which("ccx"), name], cwd=WORK, check=True, capture_output=True)
 
     disp, stress, block = [], [], None
     for line in (WORK / f"{name}.dat").read_text().splitlines():
@@ -92,18 +87,15 @@ def main():
     res = {"simulated": True}
     res["bag_hook"] = solve("bag_hook", "bag_hook", {**hook}, lambda p: p[1] > -5,
                             [(lambda p: p[1] < -20 - hook["bend_r"] - hook["rod_d"] / 2 + 1.5, -FORCE)], 2.0)
-    res["load_cell"] = solve("load_cell", "load_cell", cell,
-                             lambda p: -40.1 <= p[0] <= -25.9 and p[1] > 33 + cell["height"] / 2 - 0.1,
-                             [(lambda p: 21.9 <= p[0] <= 32.1 and p[1] < 33 - cell["height"] / 2 + 0.1, -FORCE)], 3.0)
+    res["load_cell"] = solve("load_cell", "load_cell", cell, lambda p: p[0] < -23 and p[1] > 33 + cell["height"] / 2 - .1,
+                             [(lambda p: 22 <= p[0] <= 32 and p[1] < 33 - cell["height"] / 2 + .1, -FORCE)], 3.0)
     # The spine sees the bag weight plus the couple from the load cell's 60 mm lever arm.
-    shelf = lambda p: -40.1 <= p[0] <= -25.9 and 39.2 < p[1] < 39.5 and abs(p[2] - z) <= 6.1
-    couple = FORCE * 60 / 14
+    shelf = lambda p: p[0] >= -40 and p[0] <= -22.9 and p[1] > 38 and p[1] < 46 and abs(p[2] - z) <= 6.1
+    couple = FORCE * 60 / 16  # the couple acts between the two edges of the 17 mm shelf
     res["spine"] = solve("spine", "spine", {**hook}, lambda p: p[1] > 131 and abs(p[0]) < 5.1,
-                         [(shelf, -FORCE), (lambda p: shelf(p) and p[0] > -27, -couple),
+                         [(shelf, -FORCE), (lambda p: shelf(p) and p[0] > -24, -couple),
                           (lambda p: shelf(p) and p[0] < -39, couple)], 3.0)
-    out_path = ROOT / "results/structure.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "results/structure.json").write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps(res))
 
 
